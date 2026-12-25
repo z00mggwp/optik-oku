@@ -1,0 +1,39 @@
+:root { color-scheme: light dark; --kenar: #8886; --vurgu: #0b6bcb; --kotu: #c62828; }
+@media (prefers-color-scheme: dark) { :root { --vurgu: #6cb0ff; --kotu: #ff7b72; } }
+* { box-sizing: border-box; }
+body { font: 16px/1.45 system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 1rem; }
+h1 { margin-bottom: 0; }
+h2 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
+a { color: var(--vurgu); }
+input, select, textarea, button, .dugme { font: inherit; padding: .3rem .5rem; border: 1px solid var(--kenar); border-radius: 6px; background: transparent; color: inherit; max-width: 100%; }
+select option { background: Canvas; color: CanvasText; }
+button, .dugme { cursor: pointer; color: var(--vurgu); }
+.dugme.ana { display: inline-block; background: var(--vurgu); color: Canvas; font-weight: 600; padding: .6rem 1.4rem; }
+.dugme input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dugme:focus-within { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+textarea { display: block; width: 100%; max-width: 30rem; }
+.satir { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.not { opacity: .7; font-size: .9rem; }
+#hatalar { color: var(--kotu); }
+.kaydir { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+th, td { border-bottom: 1px solid var(--kenar); padding: .25rem .4rem; text-align: left; vertical-align: middle; }
+th { font-size: .85rem; }
+td img { display: block; width: 11rem; background: #fff; }
+td input.no { width: 6rem; }
+td input.ad { width: 12rem; }
+tr.supheli td, label.supheli { background: #e8a00033; }
+dialog { width: min(960px, 96vw); max-height: 94vh; border: 1px solid var(--kenar); border-radius: 10px; }
+.kontrol-govde { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+#onizleme { width: min(100%, 560px); height: auto; border: 1px solid var(--kenar); }
+#duzelt { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .3rem; flex: 1 1 14rem; }
+#duzelt label { display: flex; gap: .3rem; align-items: center; justify-content: flex-end; border-radius: 6px; padding: 0 .2rem; }
+#baski { display: none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  body { padding: 0; margin: 0; max-width: none; }
+  .yazdirma-yok { display: none !important; }
+  #baski { display: block; }
+  #baski svg { display: block; width: 100%; max-height: 100vh; }
+}
+label { max-width: 100%; } #anahtar { width: 26rem; }

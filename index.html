@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Optik Oku — telefonla sınav okuma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="yazdirma-yok">
+  <h1>Optik Oku</h1>
+  <p>Cevap kâğıdını yazdırın, öğrenciler karalasın, telefonla fotoğrafını çekin; puanlar hazır.
+  Fotoğraflar cihazınızdan çıkmaz.</p>
+  <p><button type="button" id="ornek">Örnekle dene</button></p>
+</header>
+<main class="yazdirma-yok">
+  <h2>1. Cevap kâğıdı</h2>
+  <div class="satir">
+    <label>Başlık <input id="baslik" placeholder="6/A Matematik 1. yazılı"></label>
+    <label>Soru <input id="soru" type="number" min="1" max="40" value="20"></label>
+    <label>Şık <select id="sik"><option value="4">4 (A-D)</option><option value="5">5 (A-E)</option></select></label>
+    <label>Numara hanesi <input id="hane" type="number" min="1" max="8" value="4"></label>
+    <button type="button" id="yazdir">Cevap kâğıdını yazdır</button>
+  </div>
+  <p class="not">Yazdırırken "sayfaya sığdır" açık olsun. Bu üç ayar, fotoğraf okurken de aynı olmalı.</p>
+
+  <h2>2. Cevap anahtarı</h2>
+  <div class="satir">
+    <label>Doğru cevaplar <input id="anahtar" size="42" placeholder="ABCDA BCDAB … (iptal soru: X)" autocapitalize="characters"></label>
+    <label>Yanlış götürür mü <select id="goturen"><option value="0">Hayır</option><option value="4">4 yanlış 1 doğru</option><option value="3">3 yanlış 1 doğru</option></select></label>
+  </div>
+  <details>
+    <summary>Sınıf listesi (isteğe bağlı)</summary>
+    <p class="not">Her satıra numara ve ad yazın ya da Excel'den iki sütunu yapıştırın; okunan numaraya göre ad doldurulur.</p>
+    <textarea id="liste" rows="6" aria-label="Sınıf listesi"></textarea>
+  </details>
+
+  <h2>3. Fotoğraflar</h2>
+  <p class="not">Kâğıdı düz bir yere koyun, dört köşedeki siyah kareler görünecek şekilde tepeden çekin. Birden çok fotoğraf seçebilirsiniz.</p>
+  <label class="dugme ana">Fotoğraf seç ya da çek <input type="file" id="fotolar" accept="image/*" multiple></label>
+  <p id="durum" aria-live="polite"></p>
+  <ul id="hatalar" role="alert"></ul>
+
+  <section id="sonuc" hidden>
+    <h2>4. Sonuçlar</h2>
+    <p id="ozet"></p>
+    <div class="kaydir"><table id="tablo"></table></div>
+    <div class="satir">
+      <button type="button" id="excel">Excel indir</button>
+      <button type="button" id="kopyala">Sınav Analizi için kopyala</button>
+      <button type="button" id="temizle">Sonuçları sil</button>
+    </div>
+    <p class="not">Kopyaladığınız satırları <a href="https://z00mggwp.github.io/sinav-analizi/">Sınav Analizi</a> sayfasına yapıştırıp soru soru rapor alabilirsiniz.</p>
+  </section>
+
+  <dialog id="kontrol">
+    <h2 id="kontrol-baslik"></h2>
+    <div class="kontrol-govde">
+      <canvas id="onizleme" width="630" height="891"></canvas>
+      <div id="duzelt"></div>
+    </div>
+    <form method="dialog"><button>Tamam</button></form>
+  </dialog>
+</main>
+<div id="baski"></div>
+<footer class="yazdirma-yok">
+  <p>Not vermeden önce sarı işaretli satırları kâğıttan kontrol edin.</p>
+  <p><a href="https://github.com/z00mggwp/optik-oku">Kaynak kodu (MIT)</a></p>
+</footer>
+<script src="src/zip.js"></script>
+<script src="src/xlsx.js"></script>
+<script src="src/form.js"></script>
+<script src="src/oku.js"></script>
+<script src="src/puanla.js"></script>
+<script src="src/arayuz.js"></script>
+</body>
+</html>
