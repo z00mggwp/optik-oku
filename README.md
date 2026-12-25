@@ -1,40 +1,33 @@
 # Optik Oku
 
-Cevap kâğıdını yazdırın, öğrenciler karalasın, telefonla fotoğrafını çekin; puanlar hazır.
-Optik okuyucu cihazı, üyelik, kurulum ve sunucu gerekmez. Fotoğraflar cihazınızdan çıkmaz.
+[Türkçe](README.tr.md)
 
-**[Hemen kullan](https://z00mggwp.github.io/optik-oku/)** · [örnekle dene](https://z00mggwp.github.io/optik-oku/#ornek)
+Grade multiple-choice tests with your phone camera. Print an answer sheet, let students fill it in,
+photograph it, get the scores. No scanner, account, install or server; photos never leave your device.
 
-![Örnek sonuç tablosu](docs/ekran.png)
+**[Open the app](https://z00mggwp.github.io/optik-oku/?lang=en)** · [try with sample data](https://z00mggwp.github.io/optik-oku/?lang=en#ornek)
 
-## Neler yapar
+## Features
 
-- 1-40 soruluk, 4 ya da 5 şıklı cevap kâğıdı basar
-- Eğik, dönük ya da baş aşağı çekilmiş fotoğrafı düzeltip okur
-- Çift işareti, silik işareti ve aynı numaranın iki kez okunmasını sarıyla gösterir; elle düzeltebilirsiniz
-- Kâğıttaki ad kutusunun görüntüsünü tabloda gösterir; sınıf listesi verirseniz adı numaradan doldurur
-- Yanlış götürme (3 ya da 4 yanlış 1 doğru) ve iptal soru desteği
-- Excel dosyası indirir; [Sınav Analizi](https://z00mggwp.github.io/sinav-analizi/) için soru puanlarını kopyalar
+- Answer sheets with 1-40 questions, 4 or 5 choices and a student ID grid
+- Reads tilted, rotated or upside-down photos
+- Flags double marks, faint marks and duplicate IDs so you can fix them by hand
+- Shows the handwritten name box next to each result; fills in names from a class list
+- Optional negative marking and void questions
+- Excel export, or copy points per question into a spreadsheet
+- English and Turkish interface
 
-## Kullanım
+## Limits
 
-1. Soru, şık ve numara hanesi sayısını seçip cevap kâğıdını yazdırın.
-2. Cevap anahtarını yazın.
-3. Her kâğıdı tepeden, dört siyah kare görünecek şekilde çekin ve fotoğrafları seçin.
-4. Sarı satırları kâğıttan kontrol edin.
+- Reads only the sheets printed by this page.
+- The reader is tested on computer-generated tilted, shaded and blurred images. **It has not yet been widely tried
+  with real paper and phones**, so compare a few sheets by hand the first time. Reports are welcome.
+- Creased or curled paper can reduce accuracy.
 
-## Sınırlar
+## Development
 
-- Yalnızca bu sayfanın bastığı kâğıdı okur; başka optik formları okumaz.
-- Okuyucu bilgisayarda üretilmiş eğik, gölgeli ve bulanık görüntülerle sınandı. **Gerçek kâğıt ve telefonla henüz
-  yaygın olarak denenmedi**; ilk kullanımda birkaç kâğıdı elle karşılaştırın.
-- Buruşuk ya da kıvrık kâğıtta okuma bozulabilir.
-- HEIC gibi tarayıcının açamadığı resimler için JPEG kullanın.
+Download the repository and open `index.html`. No dependencies; run `npm test` with Node 22 or newer.
 
-## Geliştirme
-
-Depoyu indirip `index.html` dosyasını açmanız yeterli. Bağımlılık yoktur; Node 22 ve üstü ile `npm test`.
-
-## Lisans
+## License
 
 MIT

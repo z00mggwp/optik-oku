@@ -7,8 +7,8 @@
     const harfler = String(metin).toLocaleUpperCase('tr').replace(/İ/g, 'I').replace(/[\d\s.,;:()\-]/g, '').split('');
     const gecerli = 'ABCDE'.slice(0, sik);
     const yanlis = harfler.find((h) => h !== 'X' && !gecerli.includes(h));
-    if (yanlis) throw new Error(`Cevap anahtarında "${yanlis}" olamaz (${gecerli.split('').join(', ')} ya da iptal için X).`);
-    if (harfler.length !== soru) throw new Error(`Cevap anahtarında ${harfler.length} cevap var, sınavda ${soru} soru var.`);
+    if (yanlis) throw Object.assign(new Error(`Cevap anahtarında "${yanlis}" olamaz (${gecerli.split('').join(', ')} ya da iptal için X).`), { kod: 'gecersizHarf', degerler: [yanlis, gecerli.split('').join(', ')] });
+    if (harfler.length !== soru) throw Object.assign(new Error(`Cevap anahtarında ${harfler.length} cevap var, sınavda ${soru} soru var.`), { kod: 'anahtarSayi', degerler: [harfler.length, soru] });
     return harfler;
   }
 

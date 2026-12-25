@@ -207,7 +207,7 @@
 
   function formOku(g, yer) {
     const T = hizala(g);
-    if (!T) throw new Error('Formun dört köşesindeki siyah kareler bulunamadı. Kâğıdın tamamı görünsün, düz ve aydınlık bir yerde yeniden çekin.');
+    if (!T) throw Object.assign(new Error('Formun dört köşesindeki siyah kareler bulunamadı. Kâğıdın tamamı görünsün, düz ve aydınlık bir yerde yeniden çekin.'), { kod: 'bulunamadi', degerler: [] });
     const hane = yer.numara.map((s) => secim(g, T, s));
     const bosMu = hane.every((h) => h.durum === 'bos');
     return {
